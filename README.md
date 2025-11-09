@@ -1,70 +1,134 @@
-# Getting Started with Create React App
+# CryptoNova - Cryptocurrency Tracker Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, real-time cryptocurrency tracker dashboard built with React.js and Bootstrap. Track live crypto prices, manage your favorites, and stay updated with market trends.
+
+## Features
+
+- **Live Cryptocurrency Prices** - Real-time data for top 50 cryptocurrencies
+- **Search & Filter** - Find coins by name or symbol
+- **Favorites/Watchlist** - Save your favorite coins with localStorage persistence
+- **Market Data** - Price changes, market cap, and rankings
+- **Dark/Light Mode** - Toggle between themes
+- **Responsive Design** - Mobile-friendly Bootstrap layout
+- **Grid & Table Views** - Switch between card grid and table layouts
+- **Auto-refresh** - Data updates every 30 seconds
+
+## Tech Stack
+
+- **React.js** - Frontend framework
+- **Bootstrap 5** - UI components and responsive design
+- **CoinGecko API** - Real-time cryptocurrency data (no API key required)
+- **Recharts** - Chart library for price visualization
+- **LocalStorage** - Client-side data persistence
+
+## Quick Start
+
+1. **Clone and install dependencies:**
+   ```bash
+   cd cryptonova
+   npm install
+   ```
+
+2. **Start the development server:**
+   ```bash
+   npm start
+   ```
+
+3. **Open your browser:**
+   Navigate to `http://localhost:3000`
+
+## Project Structure
+
+```
+cryptonova/
+├── src/
+│   ├── components/
+│   │   ├── Navbar.jsx          # Navigation with search and theme toggle
+│   │   ├── CryptoTable.jsx     # Main data display component
+│   │   └── CoinCard.jsx        # Individual coin card component
+│   ├── utils/
+│   │   └── api.js              # CoinGecko API integration
+│   ├── App.js                  # Main application component
+│   ├── App.css                 # Custom styles
+│   └── index.js                # Application entry point
+├── public/
+│   └── index.html              # HTML template
+└── package.json                # Dependencies and scripts
+```
+
+## Key Components
+
+### Navbar
+- Brand logo and navigation
+- Search functionality
+- Dark/light mode toggle
+- Responsive mobile menu
+
+### CryptoTable
+- Grid and table view modes
+- Sortable columns (price, market cap, change)
+- Loading states and error handling
+- Responsive design
+
+### CoinCard
+- Individual cryptocurrency display
+- Price formatting and change indicators
+- Favorite toggle functionality
+- Market data visualization
+
+## API Integration
+
+Uses the free CoinGecko API:
+- **Endpoint:** `https://api.coingecko.com/api/v3/coins/markets`
+- **No API key required**
+- **Rate limit:** 50 calls/minute
+- **Auto-refresh:** Every 30 seconds
+
+## Features in Detail
+
+### Theme System
+- Persistent theme selection
+- Bootstrap dark mode integration
+- Smooth transitions between themes
+
+### Favorites System
+- LocalStorage persistence
+- Add/remove favorites
+- Visual indicators for favorited coins
+
+### Responsive Design
+- Mobile-first approach
+- Bootstrap grid system
+- Optimized for all screen sizes
 
 ## Available Scripts
 
-In the project directory, you can run:
+- `npm start` - Start development server
+- `npm run build` - Build for production
+- `npm test` - Run tests
+- `npm run eject` - Eject from Create React App
 
-### `npm start`
+## Data Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Real-time price updates
+- 24-hour price change percentages
+- Market capitalization
+- Market cap rankings
+- Price formatting with proper currency display
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Future Enhancements
 
-### `npm test`
+- Price charts with historical data
+- Portfolio tracking
+- Price alerts
+- More detailed coin information
+- Advanced filtering options
+- Export functionality
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## License
 
-### `npm run build`
+This project is open source and available under the MIT License.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Powered by [CoinGecko API](https://coingecko.com) • Built using React & Bootstrap**
